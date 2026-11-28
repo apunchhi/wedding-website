@@ -29,16 +29,6 @@ On Windows, `serve.ps1` does the same job.
 | `planner-content.md` | Two by Two's copy for schedule, travel, FAQ (11/1); gitignored |
 | `photos-src/`, `ananya-website-notes.md` | Originals and early notes; gitignored |
 
-## Before launch
-
-Do not go live until these are filled in. `grep -n "TODO(launch)" index.html`
-finds the spots that still need them.
-
-- [ ] Planners' call / WhatsApp number: the contact FAQ and the travel-agent
-      FAQ in `index.html`, plus `PLANNER_WHATSAPP` in `script.js`. That
-      constant is currently **Amar's number as a placeholder**; swap it for
-      the planners'. Also run `grep -n "TODO(launch)" script.js`.
-
 ## Common edits
 
 - **Planner WhatsApp:** set `PLANNER_WHATSAPP` at the top of `script.js` to
@@ -64,9 +54,10 @@ rows stack into a single column.
 
 1. Story: copy left, photos right
 2. Celebrations: full-width, two date cards
-3. Travel & Stay: copy left, weather and live forecast right
-4. FAQ: back-to-back photo left
-5. Couple Quiz: centered
+3. RSVP: centered, deadline then how-to copy
+4. Travel & Stay: copy left, weather and live forecast right
+5. FAQ: back-to-back photo left
+6. Couple Quiz: centered
 
 **Lookbook: on hold.** It was removed on 1 Nov 2026 until we have the
 lookbook. To bring it back, add a `<section id="lookbook">` between Travel and

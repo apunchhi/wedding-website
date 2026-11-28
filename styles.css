@@ -717,21 +717,25 @@ body.nav-open .planner-contact {
   letter-spacing: 0.03em;
 }
 
-#travel .editorial-row {
+#travel .editorial-row,
+#rsvp .editorial-row {
   grid-template-columns: 1fr;
   row-gap: clamp(2rem, 4vw, 5rem);
 }
 
-#travel .editorial-copy {
+#travel .editorial-copy,
+#rsvp .editorial-copy {
   grid-column: 1;
   grid-row: 1;
 }
 
-#travel .editorial-copy h2 {
+#travel .editorial-copy h2,
+#rsvp .editorial-copy h2 {
   text-align: center;
 }
 
-#travel .editorial-copy h2::after {
+#travel .editorial-copy h2::after,
+#rsvp .editorial-copy h2::after {
   margin-inline: auto;
 }
 
@@ -876,6 +880,7 @@ body.nav-open .planner-contact {
 }
 
 #story,
+#rsvp,
 #faq {
   --h2-flower: url("assets/bloom-wisteria.svg");
 }
@@ -1343,7 +1348,7 @@ body.nav-open .planner-contact {
 
 .schedule-note {
   margin: 1.5rem 0 0 !important;
-  font-size: 1.1rem;
+  font-size: var(--fs-prose);
   font-style: italic;
   color: var(--muted);
 }

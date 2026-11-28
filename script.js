@@ -3,8 +3,8 @@
 
   const WEDDING_DATES = ["2027-11-19", "2027-11-20"];
   const CHANDIGARH = { lat: 30.7333, lon: 76.7794 };
-  // TODO(launch): placeholder is Amar's number; replace with the planners' before going live
-  const PLANNER_WHATSAPP = "18477700511";
+  // Two by Two Celebrations (wedding planners): +91 97692 84872
+  const PLANNER_WHATSAPP = "919769284872";
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;

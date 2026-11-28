@@ -52,7 +52,7 @@ Hotel, Flight, E-Visa, and Airport & Venue Transfers blocks are taken verbatim
 from `planner-content.md`. Hotel: [Hyatt Regency](https://www.hyatt.com/hyatt-regency/en-US/ixchr-hyatt-regency-chandigarh).
 
 WhatsApp button stays disabled until `PLANNER_WHATSAPP` is set in `script.js`.
-**TODO(launch):** planners' number still missing.
+Planners' number: +91 97692 84872.
 
 ### Visa research — not on the site
 
@@ -100,8 +100,8 @@ All 12 FAQs come from `planner-content.md`, in the planners' order.
 Two exceptions:
 - Weather keeps **10–13°C** evenings. The planners wrote 10–18C, which
   contradicts “50s°F”.
-- **TODO(launch):** the planners' phone/WhatsApp number is blank in the
-  contact FAQ and shows as “xxx” in the travel-agent FAQ.
+- Planners' WhatsApp (+91 97692 84872) is in the contact and travel-agent
+  FAQs.
 
 ## 8. Our Couple Quiz
 
@@ -133,5 +133,4 @@ They are kept for the future Lookbook. The name-swapped save-the-date variant is
 
 ## Contact — planners
 Two by Two Celebrations · rsvp@twobytwo.in (floating Email button + contact FAQ).
-**TODO(launch):** call / WhatsApp number still missing; `PLANNER_WHATSAPP` is
-Amar's number as a placeholder.
+Call / WhatsApp: +91 97692 84872 (floating WhatsApp button, `PLANNER_WHATSAPP`).
