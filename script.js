@@ -77,7 +77,7 @@
         figure.style.removeProperty("--hero-scene-w");
         return;
       }
-      const strings = [...document.querySelectorAll(".g-marigold")].filter(
+      const strings = [...document.querySelectorAll(".garlands .g-marigold")].filter(
         (element) => getComputedStyle(element).display !== "none"
       );
       if (!strings.length) {
