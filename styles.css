@@ -1926,19 +1926,28 @@ body.nav-open .planner-contact {
   color: var(--muted);
 }
 
-.footer-quiet {
-  margin: 1.4rem 0 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* Small monogram under the date line. The source JPG has wide white
+   margins, so the wrapper crops to the artwork and multiply blends the
+   white into the paper background. */
+.footer-logo {
+  width: 110px;
+  aspect-ratio: 6 / 5;
+  margin: 1.25rem auto 0;
+  overflow: hidden;
 }
 
-.footer-quiet a {
-  color: var(--muted);
+.footer-logo img {
+  display: block;
+  width: 157%;
+  max-width: none;
+  margin: -36.3% 0 0 -26.2%;
+  mix-blend-mode: multiply;
 }
 
-.footer-quiet a:hover {
-  color: var(--terracotta);
+@media (max-width: 600px) {
+  .footer-logo {
+    width: 90px;
+  }
 }
 
 /* ---------- Responsive ---------- */
