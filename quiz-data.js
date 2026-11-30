@@ -52,7 +52,7 @@ export const QUIZ_DATA = {
       answers: [
         {
           id: "q3-ananya",
-          text: "You immediately need to experience it, talk about it, and pull in others with similarly interested individuals so you can learn from them.",
+          text: "You immediately need to experience it, talk about it, and pull in similarly interested individuals so you can learn from them.",
           score: 1,
         },
         {

@@ -298,6 +298,7 @@
         return response.json();
       })
       .then(({ current, daily }) => {
+        const toF = (c) => Math.round((c * 9) / 5 + 32);
         const hasWedding = WEDDING_DATES.some((date) =>
           daily.time.includes(date)
         );
@@ -306,11 +307,9 @@
         heading.textContent = "Live forecast";
         const now = document.createElement("p");
         now.className = "forecast-now";
-        now.textContent = `Chandigarh right now: ${Math.round(
+        now.textContent = `Chandigarh right now: ${toF(
           current.temperature_2m
-        )}°C / ${Math.round(
-          (current.temperature_2m * 9) / 5 + 32
-        )}°F, ${(WMO[current.weather_code] || "—").toLowerCase()}.`;
+        )}°F / ${Math.round(current.temperature_2m)}°C, ${(WMO[current.weather_code] || "—").toLowerCase()}.`;
         const note = document.createElement("p");
         note.className = "forecast-note";
         note.textContent = hasWedding
@@ -335,6 +334,12 @@
             ["forecast-sky", WMO[daily.weather_code[dayIndex]] || "—"],
             [
               "forecast-temp",
+              `${toF(daily.temperature_2m_max[dayIndex])}° / ${toF(
+                daily.temperature_2m_min[dayIndex]
+              )}°F`,
+            ],
+            [
+              "forecast-temp-alt",
               `${Math.round(
                 daily.temperature_2m_max[dayIndex]
               )}° / ${Math.round(daily.temperature_2m_min[dayIndex])}°C`,

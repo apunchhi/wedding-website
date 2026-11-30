@@ -39,9 +39,9 @@ In November 2025, Amar proposed to Ananya on the rooftop of Quantum Park, and af
 ## 3. Schedule — CONFIRMED (Two by Two, 1 Nov 2026)
 Source: `planner-content.md`. Intro line: “Color palettes and lookbooks coming soon!”
 
-- **Fri 19 Nov:** Check-Ins & Lunch, 12:00 pm, Hyatt Regency Chandigarh ·
+- **Fri 19 Nov:** Check-Ins & Welcome Lunch, 12:00 pm, Hyatt Regency Chandigarh ·
   Mehendi Sundowner, 4:30 pm, Sukoon Farmhouse, New Chandigarh
-- **Sat 20 Nov:** Wedding Ceremony, 11:15 am, Peerzada Farms ·
+- **Sat 20 Nov:** Baraat & Wedding Ceremony, 11:15 am, Peerzada Farms ·
   Reception, 7:00 pm, Hyatt Regency · After Party, 11:30 pm, Hyatt Regency
 - **Sun 21 Nov:** Check-out, 12:00 pm, Hyatt Regency
 

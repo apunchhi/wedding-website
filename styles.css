@@ -246,6 +246,20 @@ a:hover {
 
 /* ---------- Marigold garlands ---------- */
 
+/* Registered so getComputedStyle hands script.js a resolved px value even
+   when the size is a vw-based calc(). */
+@property --bloom-w {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 32px;
+}
+
+@property --bloom-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 34px;
+}
+
 /* The strings are pinned to the viewport and live entirely in the gutter
    beside the 1120px content column, so they can never sit over the text.
    They hang at a fixed length: the hero image's bottom edge is sized to meet
@@ -253,10 +267,12 @@ a:hover {
    if the strings aren't also changing length. */
 .garlands {
   --gutter: calc((100% - 1120px) / 2);
-  --bloom-w: 32px;
-  --string-gap: 16px;
-  /* 18px hairline plus one dropped inner string (32 bloom + 16 gap) */
-  --edge-clear: 66px;
+  /* Blooms scale with the viewport (32px from 2048px up) so laptop-width
+     gutters still hold several strings instead of thinning to two. */
+  --bloom-w: min(32px, 1.5625vw);
+  --string-gap: calc(var(--bloom-w) / 2);
+  /* hairline plus one dropped inner string; 66px at full size */
+  --edge-clear: calc(var(--bloom-w) * 2.0625);
 
   position: fixed;
   inset: 0 0 auto;
@@ -291,7 +307,7 @@ a:hover {
 }
 
 .garland {
-  --bloom-h: 34px;
+  --bloom-h: calc(var(--bloom-w) * 1.0625);
 
   position: relative;
   width: var(--bloom-w);
@@ -332,20 +348,20 @@ a:hover {
    is wide and the blooms press into each other with no leaves between */
 .g-marigold {
   --bloom: url("assets/bloom-marigold.svg");
-  --bloom-h: 27px;
+  --bloom-h: calc(var(--bloom-w) * 0.84375);
   --leaf: none;
   --sway-duration: 6.4s;
 }
 
 .g-wisteria {
   --bloom: url("assets/bloom-wisteria.svg");
-  --bloom-h: 40px;
+  --bloom-h: calc(var(--bloom-w) * 1.25);
   --sway-duration: 7.6s;
 }
 
 .g-mogra {
   --bloom: url("assets/bloom-mogra.svg");
-  --bloom-h: 38px;
+  --bloom-h: calc(var(--bloom-w) * 1.1875);
   --sway-duration: 7.0s;
 }
 
@@ -483,41 +499,42 @@ a:hover {
   }
 }
 
-/* n strings need a gutter of 32n + 16(n-1) + 66 = 48n + 50, and the gutter is
-   (100vw - scrollbar - 1120) / 2, so the nth string can only appear from
-   96n + 1235 px of viewport upwards. Both sides read the same rules, which
-   is what keeps the count symmetric. */
-@media (max-width: 1810px) {
+/* With w = 1.5625vw, n strings need a side of w(1.5n - 0.5) and the side is
+   (100vw - scrollbar - 1120) / 2 - 2.0625w, so the nth string fits from
+   (560 + scrollbar / 2) / (0.5 - w(1.5n + 1.5625) / 100vw) px of viewport.
+   The breakpoints assume a 17px scrollbar so Windows never overflows. Both
+   sides read the same rules, which is what keeps the count symmetric. */
+@media (max-width: 1697px) {
   .garlands-side > .garland:nth-child(6) {
     display: none;
   }
 }
 
-@media (max-width: 1714px) {
+@media (max-width: 1586px) {
   .garlands-side > .garland:nth-child(5) {
     display: none;
   }
 }
 
-@media (max-width: 1618px) {
+@media (max-width: 1489px) {
   .garlands-side > .garland:nth-child(4) {
     display: none;
   }
 }
 
-@media (max-width: 1522px) {
+@media (max-width: 1403px) {
   .garlands-side > .garland:nth-child(3) {
     display: none;
   }
 }
 
-@media (max-width: 1426px) {
+@media (max-width: 1326px) {
   .garlands-side > .garland:nth-child(2) {
     display: none;
   }
 }
 
-@media (max-width: 1330px) {
+@media (max-width: 1257px) {
   .garlands {
     display: none;
   }
@@ -1203,6 +1220,10 @@ body.nav-open .planner-contact {
   font-size: 1.05rem;
 }
 
+.travel-weather .forecast-temp-alt {
+  font-size: 0.8rem;
+}
+
 .motion-ready [data-reveal] {
   opacity: 0;
   transition:
@@ -1351,6 +1372,13 @@ body.nav-open .planner-contact {
   font-family: var(--serif);
   font-size: 1.35rem;
   font-weight: 600;
+}
+
+.forecast-temp-alt {
+  margin-top: -0.2rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.95rem;
 }
 
 .forecast-pop {
